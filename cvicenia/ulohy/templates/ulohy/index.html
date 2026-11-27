@@ -1,0 +1,14 @@
+{% extends "ulohy/base.html" %}
+{% block titulok %}Index{% endblock %}
+{% block obsah %}
+<h1>Moje cvičenia</h1>
+<ul>
+    <li><a href="{% url 'pozdrav' %}">Pozdrav</li>
+    <li><a href="{% url 'sucet' %}">Súčet</li>
+    <li><a href="{% url 'obdlznik' %}">Obdĺžnik</li>
+    <li><a href="{% url 'vek' %}">Vek</li>
+    <li><a href="{% url 'o_mne' %}">O_mne</li>
+    <li><a href="{% url 'rozvrh' %}">Rozvrh</li>
+    <li><a href="{% url 'kalkulacka' %}">Kalkulačka</li>
+</ul>
+ {% endblock %}
