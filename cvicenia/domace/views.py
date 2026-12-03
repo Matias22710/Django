@@ -44,3 +44,6 @@ def du3_teplota(request):
         "vysledok": vysledok,
         "jednotka": jednotka,
     })
+
+def du_index(request):
+    return render(request, 'domace/du_index.html')

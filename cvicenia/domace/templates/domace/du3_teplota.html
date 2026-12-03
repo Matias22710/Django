@@ -1,3 +1,7 @@
+{% extends "ulohy/base.html" %}
+
+{% block obsah %}
+
 <h1>Prevod teploty</h1>
 
 <form method="POST">
@@ -12,9 +16,15 @@
         <option value="f_c">°F → °C</option>
     </select>
 
-    <button type="submit">Prepočítať</button>
+    <button type="submit" class="btn btn-primary">
+        Prepočítať
+    </button>
 </form>
 
 {% if vysledok != None %}
-    <h2>Výsledok: {{ vysledok }} {{ jednotka }}</h2>
+    <div class="alert alert-success mt-3">
+        Výsledok: {{ vysledok }} {{ jednotka }}
+    </div>
 {% endif %}
+
+{% endblock %}
