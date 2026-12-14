@@ -1,0 +1,23 @@
+{% extends "ulohy/base.html" %}
+{% block titulok %}Prevod času{% endblock %}
+{% block obsah %}
+<h1 class="mb-4">Prevod sekúnd na dni, hodiny, minúty a sekundy</h1>
+
+<form method="post" class="col-md-4">
+    {% csrf_token %}
+    <div class="mb-3">
+        <label class="form-label">Zadajte čas v sekundách:</label>
+        <input type="number" name="sekundy" class="form-control" min="0" required>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Previesť čas</button>
+</form>
+
+{% if vysledok == "err" %}
+    <div class="alert alert-danger mt-4 col-md-4">Zadajte nezáporné celé číslo.</div>
+{% elif vysledok %}
+    <div class="alert alert-success mt-4 col-md-4">
+        Výsledok: <strong>{{vysledok.dni}} d {{ vysledok.hodiny }} h {{ vysledok.minuty }} min {{ vysledok.sekundy }} s</strong>
+    </div>
+{% endif %}
+{% endblock %}

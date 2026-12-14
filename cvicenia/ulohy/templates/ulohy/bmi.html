@@ -1,0 +1,22 @@
+{% extends "ulohy/base.html" %}
+{% block titulok %}BMI Kalkulačka{% endblock %}
+{% block obsah %}
+<h1>BMI Kalkulačka</h1>
+
+<form method="post">
+    {% csrf_token %}
+    <label>Hmotnosť (v kg):</label>
+    <input type="number" name="vaha" step="0.1" min="1" required>
+
+    <label>Výška (v cm):</label>
+    <input type="number" name="vyska" min="1" required>
+
+    <button type="submit">Vypočítať BMI</button>
+</form>
+
+{% if vysledok == "err" %}
+    <p>Zadajte platné kladné čísla.</p>
+{% elif vysledok is not None %}
+    <p>Vaše BMI je: <strong>{{ vysledok }}</strong> ({{ kategoria }})</p>
+{% endif %}
+{% endblock %}

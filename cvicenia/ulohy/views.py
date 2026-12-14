@@ -67,7 +67,17 @@ def kalkulacka(request):
                 vysledok = a / b
             else:
                 vysledok = "err"
-        
+        elif operacia == "%":
+            if b != 0:
+                vysledok = a % b
+            else:
+                vysledok = "Chyba: delenie nulou"
+        elif operacia == "//":
+            if b != 0:
+                vysledok = a // b
+            else:
+                vysledok = "Chyba: delenie nulou"
+
     return render(request, 'ulohy/kalkulacka.html', {"vysledok": vysledok})
 
 def obdlznik(request):
@@ -109,6 +119,67 @@ def vek(request):
             return render(request, 'ulohy/vek.html', {"error": "Zadaný dátum je v budúcnosti."})
 
     return render(request, 'ulohy/vek.html', {"vek": vek})
+
+def bmi(request):
+    vysledok = None
+    kategoria = ""
+
+    if request.method == "POST":
+        try:
+            vaha = float(request.POST.get("vaha", 0))
+            vyska_cm = float(request.POST.get("vyska", 0))
+
+            if vaha > 0 and vyska_cm > 0:
+                vyska_m = vyska_cm / 100
+                bmi_hodnota = vaha / (vyska_m ** 2)
+                vysledok = round(bmi_hodnota, 1)
+
+                if vysledok < 18.5:
+                    kategoria = "Podváha"
+                elif vysledok < 25:
+                    kategoria = "Normálna hmotnosť"
+                elif vysledok < 30:
+                    kategoria = "Nadváha"
+                else:
+                    kategoria = "Obezita"
+            else:
+                vysledok = "err"
+        except ValueError:
+            vysledok = "err"
+
+    return render(request, 'ulohy/bmi.html', {
+        "vysledok": vysledok,
+        "kategoria": kategoria
+    })
+
+def prevod_casu(request):
+    vysledok = None
+
+    if request.method == "POST":
+        try:
+            celkove_sekundy = int(request.POST.get("sekundy", 0))
+
+            if celkove_sekundy >= 0:
+                dni = celkove_sekundy // 86400
+                zvysok_dni = celkove_sekundy % 86400
+                hodiny = zvysok_dni // 3600
+                zvysok = zvysok_dni % 3600
+                minuty = zvysok // 60
+                sekundy = zvysok % 60
+
+                vysledok = {
+                    "dni": dni,
+                    "hodiny": hodiny,
+                    "minuty": minuty,
+                    "sekundy": sekundy,
+                }
+            else:
+                vysledok = "err"
+        except ValueError:
+            vysledok = "err"
+
+    return render(request, 'ulohy/prevod_casu.html', {"vysledok": vysledok})
+
 
 def index(request):
     return render(request, "ulohy/index.html")

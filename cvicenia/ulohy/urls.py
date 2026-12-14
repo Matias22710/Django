@@ -12,4 +12,6 @@ urlpatterns = [
     path("kalkulacka/",views.kalkulacka, name='kalkulacka'),
     path("obdlznik/",views.obdlznik, name='obdlznik'),
     path("vek/",views.vek, name='vek'),
+    path('bmi/', views.bmi, name='bmi'),
+    path('prevod-casu/', views.prevod_casu, name='prevod_casu'),
 ]
